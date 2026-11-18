@@ -1,35 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WhatsApp DP Downloader – Download WhatsApp Profile Pictures in HD</title>
-  <meta name="description" content="Find and download WhatsApp profile pictures in HD quality using just a phone number. Fast, simple and free.">
-  <meta name="theme-color" content="#3155D9">
-  <meta name="robots" content="index, follow">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="WhatsApp DP Downloader">
-  <meta property="og:description" content="Download WhatsApp profile pictures in HD using just a phone number.">
-  <meta name="twitter:card" content="summary">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233155D9'/%3E%3Ccircle cx='32' cy='25' r='9' fill='%23fff'/%3E%3Cpath d='M14 52c2-11 10-16 18-16s16 5 18 16z' fill='%23fff'/%3E%3C/svg%3E">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp DP Downloader – Download WhatsApp Profile Pictures in HD</title>
+<meta name="description" content="Find and download WhatsApp profile pictures in HD quality using just a phone number. Fast, simple and free.">
+<meta name="theme-color" content="#0B1233">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WhatsApp DP Downloader">
+<meta property="og:description" content="Download WhatsApp profile pictures in HD using just a phone number.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233155D9'/%3E%3Ccircle cx='32' cy='25' r='9' fill='%23fff'/%3E%3Cpath d='M14 52c2-11 10-16 18-16s16 5 18 16z' fill='%23fff'/%3E%3C/svg%3E">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+<style>
+:root{
+  --blue:#3155D9; --blue-deep:#2342B5; --blue-glow:#7C9BFF;
+  --bg-soft:#F6F8FF; --text:#17213A; --muted:#737D93; --border:#E8ECF5;
+  --green:#1FAF5A; --green-deep:#189148; --danger:#D6455D; --danger-bg:#FFF3F5;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+body{
+  min-height:100vh;min-height:100dvh;
+  font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color:var(--text);background:#070C2B;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+
+/* ---------- Animated tech background ---------- */
+.fx{position:fixed;inset:0;z-index:0;overflow:hidden;
+  background:radial-gradient(1200px 720px at 50% -10%,#1B3AD0 0%,#0E1B66 40%,#070C2B 100%)}
+.gridwrap{position:absolute;inset:0;overflow:hidden;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 38%,#000 15%,transparent 72%);
+  mask-image:radial-gradient(ellipse at 50% 38%,#000 15%,transparent 72%)}
+.grid{position:absolute;inset:-60px;
+  background-image:linear-gradient(rgba(124,155,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(124,155,255,.12) 1px,transparent 1px);
+  background-size:60px 60px;animation:gridmove 10s linear infinite}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);will-change:transform}
+.o1{width:440px;height:440px;background:#3155D9;opacity:.55;top:-140px;left:-120px;animation:float1 15s ease-in-out infinite alternate}
+.o2{width:380px;height:380px;background:#4C6FFF;opacity:.4;right:-120px;top:28%;animation:float2 19s ease-in-out infinite alternate}
+.o3{width:320px;height:320px;background:#00A8FF;opacity:.28;bottom:-100px;left:32%;animation:float3 17s ease-in-out infinite alternate}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+.page{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+
+/* ---------- Header ---------- */
+.header{width:100%;max-width:1080px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;animation:fadeup .6s ease both}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;min-width:0}
+.brand-mark{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;
+  background:linear-gradient(135deg,#4C6FFF,#2342B5);color:#fff;font-size:17px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.18),0 8px 22px -6px rgba(76,111,255,.9)}
+.brand-name{font-weight:600;font-size:15px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.channel-btn{flex:none;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--green);color:#fff;
+  font-size:13px;font-weight:500;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}
+.channel-btn i{font-size:17px}
+.channel-btn:hover{background:var(--green-deep);transform:translateY(-2px);box-shadow:0 10px 22px -8px rgba(31,175,90,.9)}
+
+/* ---------- Main ---------- */
+.main{flex:1;width:100%;max-width:580px;margin:0 auto;padding:24px 20px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.hero{text-align:center;animation:fadeup .7s .1s ease both}
+.hero h1{font-size:clamp(1.8rem,6.4vw,2.9rem);line-height:1.15;font-weight:700;letter-spacing:-.03em;color:#fff}
+.hero h1 span{background:linear-gradient(90deg,#8FA8FF,#fff,#8FA8FF);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 4s linear infinite}
+.hero p{margin:14px auto 0;max-width:450px;color:rgba(255,255,255,.72);font-size:clamp(.9rem,2.6vw,1rem);line-height:1.65}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#DCE4FF;font-size:12px;font-weight:500}
+.chip i{color:var(--blue-glow);font-size:11px}
+
+/* ---------- Card with animated light border ---------- */
+.card-wrap{position:relative;width:100%;border-radius:26px;padding:1.5px;overflow:hidden;background:rgba(255,255,255,.14);
+  box-shadow:0 40px 90px -30px rgba(49,85,217,.9);animation:fadeup .8s .2s ease both}
+.card-wrap::before{content:"";position:absolute;inset:-70%;
+  background:conic-gradient(from 0deg,transparent 0 68%,rgba(124,155,255,.9) 84%,#fff 100%);animation:spin 5s linear infinite}
+.card-wrap.busy::before{animation-duration:1.1s}
+.card{position:relative;background:#fff;border-radius:24.5px;padding:clamp(20px,5vw,32px)}
+
+.label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:10px}
+.label i{color:var(--blue);font-size:13px}
+.field{position:relative}
+.field-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#A3ABBE;font-size:15px;pointer-events:none;transition:color .2s}
+.field input{width:100%;height:56px;padding:0 16px 0 44px;font:500 16px 'Poppins',system-ui,sans-serif;letter-spacing:.03em;color:var(--text);
+  background:var(--bg-soft);border:1.5px solid var(--border);border-radius:14px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.field input::placeholder{color:#B6BDCE;font-weight:400}
+.field input:focus{background:#fff;border-color:var(--blue);box-shadow:0 0 0 4px rgba(49,85,217,.13)}
+.field:focus-within .field-icon{color:var(--blue)}
+.field input[aria-invalid="true"]{border-color:var(--danger);box-shadow:0 0 0 4px rgba(214,69,93,.1)}
+.hint{margin:10px 2px 0;font-size:12.5px;color:var(--muted)}
+.error{display:flex;align-items:flex-start;gap:9px;margin-top:14px;padding:11px 14px;background:var(--danger-bg);border:1px solid #FBD3DA;border-radius:12px;color:var(--danger);font-size:13px;line-height:1.5;font-weight:500;animation:rise .25s ease}
+.error i{margin-top:3px}
+
+.btn{position:relative;width:100%;height:56px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:14px;
+  font:600 15px 'Poppins',system-ui,sans-serif;cursor:pointer;overflow:hidden;transition:transform .15s,box-shadow .2s,background .2s,opacity .2s;-webkit-tap-highlight-color:transparent}
+.btn-primary{margin-top:18px;background:linear-gradient(135deg,#3F63E8,#2342B5);color:#fff;box-shadow:0 12px 26px -10px rgba(49,85,217,.95)}
+.btn-primary::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:sweep 3.2s ease-in-out infinite}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px -10px rgba(49,85,217,1)}
+.btn-primary:active{transform:none}
+.btn-primary:focus-visible,.btn-ghost:focus-visible,.channel-btn:focus-visible{outline:3px solid rgba(124,155,255,.6);outline-offset:2px}
+.btn-ghost{margin-top:10px;background:var(--bg-soft);color:var(--blue);border:1px solid var(--border);font-weight:500}
+.btn-ghost:hover{background:#EEF2FF}
+.btn:disabled{cursor:not-allowed;opacity:.9;transform:none}
+.spinner{display:none;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+.btn.is-busy .spinner{display:block}
+.btn.is-busy .btn-icon{display:none}
+
+/* ---------- Processing animation ---------- */
+.loading{margin-top:24px;padding-top:24px;border-top:1px dashed var(--border);text-align:center;animation:rise .35s ease}
+.stage{position:relative;width:176px;height:176px;margin:0 auto}
+.stage .ring{position:absolute;border-radius:50%}
+.ring.r1{inset:0;border:1.5px dashed rgba(49,85,217,.35);animation:spin 9s linear infinite}
+.ring.r1::after{content:"";position:absolute;top:-5px;left:50%;margin-left:-5px;width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 12px 3px rgba(49,85,217,.7)}
+.ring.r2{inset:14px;border:2.5px solid transparent;border-top-color:var(--blue);border-right-color:rgba(49,85,217,.25);animation:spin 1.3s linear infinite}
+.ring.r3{inset:-8px;border:2px solid transparent;border-bottom-color:var(--blue-glow);border-left-color:rgba(124,155,255,.25);animation:spin 2.3s linear infinite reverse}
+.stage::before{content:"";position:absolute;inset:38px;border-radius:50%;border:2px solid rgba(49,85,217,.5);animation:ping 1.8s ease-out infinite}
+.core{position:absolute;inset:38px;border-radius:50%;overflow:hidden;display:grid;place-items:center;color:var(--blue);font-size:42px;
+  background:radial-gradient(circle at 32% 28%,#F2F5FF,#C9D6FF);box-shadow:inset 0 0 22px rgba(49,85,217,.25)}
+.core i{animation:breathe 1.6s ease-in-out infinite}
+.core::after{content:"";position:absolute;left:0;right:0;height:34px;background:linear-gradient(180deg,transparent,rgba(49,85,217,.5),transparent);animation:scan 1.5s ease-in-out infinite alternate}
+.corner{position:absolute;width:20px;height:20px;border:0 solid var(--blue);animation:blink 1.4s ease-in-out infinite}
+.corner.tl{top:-14px;left:-14px;border-top-width:3px;border-left-width:3px;border-top-left-radius:8px}
+.corner.tr{top:-14px;right:-14px;border-top-width:3px;border-right-width:3px;border-top-right-radius:8px}
+.corner.bl{bottom:-14px;left:-14px;border-bottom-width:3px;border-left-width:3px;border-bottom-left-radius:8px}
+.corner.br{bottom:-14px;right:-14px;border-bottom-width:3px;border-right-width:3px;border-bottom-right-radius:8px}
+.stage-text{margin-top:26px;font-size:14px;font-weight:600;color:var(--text)}
+.hex{margin-top:8px;font:500 11px ui-monospace,Menlo,Consolas,monospace;color:#8E9AC0;letter-spacing:.1em;white-space:nowrap;overflow:hidden}
+.steps{list-style:none;margin:18px auto 0;max-width:290px;text-align:left;display:grid;gap:10px}
+.steps li{display:flex;align-items:center;gap:11px;font-size:13px;color:var(--text);transition:opacity .3s,color .3s}
+.steps li[data-state="pending"]{opacity:.38}
+.steps li[data-state="done"]{color:var(--muted)}
+.dot{position:relative;flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--border);display:grid;place-items:center;font-size:10px;color:#fff;transition:background .3s,border-color .3s}
+.dot i{opacity:0;transform:scale(.3);transition:opacity .25s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.steps li[data-state="active"] .dot{border-color:rgba(49,85,217,.22);border-top-color:var(--blue);animation:spin .8s linear infinite}
+.steps li[data-state="done"] .dot{background:var(--green);border-color:var(--green)}
+.steps li[data-state="done"] .dot i{opacity:1;transform:none}
+.progress{display:flex;align-items:center;gap:12px;margin-top:20px}
+.bar{flex:1;height:7px;border-radius:7px;background:#EAEFFF;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:7px;background:linear-gradient(90deg,var(--blue),var(--blue-glow));transition:width .5s ease;position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-100%);animation:slide 1.1s ease-in-out infinite}
+.pct{flex:none;width:38px;text-align:right;font-size:12px;font-weight:600;color:var(--blue)}
+
+/* ---------- Result ---------- */
+.result{margin-top:24px;padding-top:24px;border-top:1px dashed var(--border);text-align:center}
+.status{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#EAF8F0;color:var(--green-deep);font-size:13px;font-weight:600}
+.frame{position:relative;display:inline-block;max-width:100%;margin:20px auto 0;padding:6px;background:#fff;border:1px solid var(--border);border-radius:22px;box-shadow:0 20px 44px -16px rgba(23,33,58,.45),0 0 0 6px rgba(49,85,217,.06);line-height:0}
+.frame img{display:block;max-width:100%;max-height:min(60vh,420px);width:auto;height:auto;border-radius:17px;object-fit:contain}
+.frame::before{content:"";position:absolute;inset:0;border-radius:22px;border:2px solid var(--blue);opacity:0;pointer-events:none}
+.badge{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:var(--blue);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.04em;line-height:1.5;box-shadow:0 6px 14px -6px rgba(49,85,217,.8)}
+.result-number{margin-top:14px;font-size:13px;color:var(--muted);font-weight:500;letter-spacing:.03em}
+.actions{margin-top:4px}
+.result.reveal .status{animation:rise .5s .05s ease both}
+.result.reveal .frame{animation:pop .75s cubic-bezier(.2,.9,.3,1.1) both}
+.result.reveal .frame::before{animation:burst .9s .15s ease-out both}
+.result.reveal .badge{animation:badgepop .5s .6s cubic-bezier(.3,1.7,.5,1) both}
+.result.reveal .result-number{animation:rise .5s .45s ease both}
+.result.reveal .actions{animation:rise .5s .55s ease both}
+
+/* ---------- Footer ---------- */
+.footer{text-align:center;padding:26px 20px 30px}
+.powered{font-size:12.5px;font-weight:500;letter-spacing:.16em;color:rgba(255,255,255,.62)}
+.powered i{color:#FFD84D;margin-right:4px}
+.powered strong{font-weight:700;background:linear-gradient(90deg,#8FA8FF,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:0 0 18px rgba(124,155,255,.6)}
+.footer hr{width:160px;margin:14px auto;border:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
+.footer p{font-size:12px;color:rgba(255,255,255,.45)}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100vw - 32px);padding:12px 18px;background:#fff;color:var(--text);font-size:13.5px;font-weight:500;border-radius:12px;border-left:4px solid var(--danger);box-shadow:0 14px 30px -10px rgba(0,0,0,.6);animation:toastin .25s ease;z-index:10}
+
+/* ---------- Keyframes ---------- */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes gridmove{to{transform:translate(60px,60px)}}
+@keyframes float1{to{transform:translate(120px,90px) scale(1.15)}}
+@keyframes float2{to{transform:translate(-140px,-70px) scale(1.1)}}
+@keyframes float3{to{transform:translate(90px,-110px) scale(1.2)}}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes sweep{0%,55%{left:-60%}100%{left:140%}}
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+@keyframes scan{from{transform:translateY(-34px)}to{transform:translateY(100px)}}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.8}}
+@keyframes blink{50%{opacity:.35}}
+@keyframes slide{to{transform:translateX(100%)}}
+@keyframes pop{0%{opacity:0;transform:scale(.6) rotate(-4deg);filter:blur(14px)}60%{transform:scale(1.05) rotate(0);filter:blur(0)}100%{opacity:1;transform:none;filter:blur(0)}}
+@keyframes burst{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.28)}}
+@keyframes badgepop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes toastin{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+
+@media (max-width:480px){
+  .header{padding:14px 16px}
+  .brand-name{font-size:14px}
+  .channel-btn{width:40px;height:40px;padding:0;justify-content:center}
+  .channel-btn span{display:none}
+  .main{padding:16px 16px 32px;gap:22px}
+  .stage{width:160px;height:160px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
 </head>
 <body>
 
+<div class="fx" aria-hidden="true">
+  <div class="gridwrap"><div class="grid"></div></div>
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+</div>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<div class="page">
   <header class="header">
     <a class="brand" href="/" aria-label="WhatsApp DP Downloader home">
       <span class="brand-mark"><i class="fa-solid fa-image-portrait"></i></span>
       <span class="brand-name">WhatsApp DP Downloader</span>
     </a>
     <a class="channel-btn" href="https://whatsapp.com/channel/0029VbCwtVY65yDBVR9uhJ02" target="_blank" rel="noopener noreferrer">
-      <i class="fa-brands fa-whatsapp"></i>
-      <span>WhatsApp Channel</span>
+      <i class="fa-brands fa-whatsapp"></i><span>WhatsApp Channel</span>
     </a>
   </header>
 
@@ -37,56 +226,75 @@
     <section class="hero">
       <h1>Download WhatsApp <span>Profile Pictures</span></h1>
       <p>Find and download WhatsApp profile pictures in HD quality using just a phone number.</p>
+      <div class="chips">
+        <span class="chip"><i class="fa-solid fa-gem"></i> HD quality</span>
+        <span class="chip"><i class="fa-solid fa-shield-halved"></i> Secure proxy</span>
+        <span class="chip"><i class="fa-solid fa-bolt"></i> Instant</span>
+      </div>
     </section>
 
-    <section class="card" aria-live="polite">
-      <form id="lookup-form" novalidate>
-        <label class="label" for="phone">
-          <i class="fa-solid fa-phone"></i> WhatsApp Phone Number
-        </label>
-        <div class="field">
-          <i class="fa-solid fa-magnifying-glass field-icon"></i>
-          <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="off"
-                 maxlength="15" placeholder="2347083279647" aria-describedby="hint error" spellcheck="false">
-        </div>
-        <p class="hint" id="hint">Include your country code without the + sign.</p>
+    <div class="card-wrap" id="card-wrap">
+      <section class="card" aria-live="polite">
+        <form id="lookup-form" novalidate>
+          <label class="label" for="phone"><i class="fa-solid fa-phone"></i> WhatsApp Phone Number</label>
+          <div class="field">
+            <i class="fa-solid fa-magnifying-glass field-icon"></i>
+            <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="off" maxlength="15"
+                   placeholder="2347083279647" aria-describedby="hint error" spellcheck="false">
+          </div>
+          <p class="hint" id="hint">Include your country code without the + sign.</p>
 
-        <div class="error" id="error" role="alert" hidden>
-          <i class="fa-solid fa-circle-exclamation"></i>
-          <span id="error-text"></span>
-        </div>
+          <div class="error" id="error" role="alert" hidden>
+            <i class="fa-solid fa-circle-exclamation"></i><span id="error-text"></span>
+          </div>
 
-        <button class="btn btn-primary" id="fetch-btn" type="submit">
-          <span class="spinner" aria-hidden="true"></span>
-          <i class="fa-solid fa-cloud-arrow-down btn-icon"></i>
-          <span id="fetch-label">Fetch Profile Picture</span>
-        </button>
-      </form>
-
-      <div class="loading" id="loading" hidden>
-        <div class="skeleton-avatar"></div>
-        <p>Looking up profile picture…</p>
-      </div>
-
-      <div class="result" id="result" hidden>
-        <div class="status"><i class="fa-solid fa-circle-check"></i> Profile picture found</div>
-        <div class="frame">
-          <img id="dp-img" alt="WhatsApp profile picture" decoding="async">
-          <span class="badge"><i class="fa-solid fa-bolt"></i> HD</span>
-        </div>
-        <p class="result-number" id="result-number"></p>
-        <div class="actions">
-          <button class="btn btn-primary" id="download-btn" type="button">
+          <button class="btn btn-primary" id="fetch-btn" type="submit">
             <span class="spinner" aria-hidden="true"></span>
-            <i class="fa-solid fa-download btn-icon"></i>
-            <span id="download-label">Download HD Picture</span>
+            <i class="fa-solid fa-cloud-arrow-down btn-icon"></i>
+            <span id="fetch-label">Fetch Profile Picture</span>
           </button>
-          <button class="btn btn-ghost" id="reset-btn" type="button">
-            <i class="fa-solid fa-rotate-right"></i> Fetch another number
-          </button>
+        </form>
+
+        <div class="loading" id="loading" hidden>
+          <div class="stage" aria-hidden="true">
+            <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+            <div class="core"><i class="fa-solid fa-user"></i></div>
+          </div>
+          <p class="stage-text" id="stage-text">Connecting securely…</p>
+          <p class="hex" id="hex" aria-hidden="true"></p>
+          <ul class="steps" id="steps">
+            <li data-state="pending"><span class="dot"><i class="fa-solid fa-check"></i></span><span>Connecting securely</span></li>
+            <li data-state="pending"><span class="dot"><i class="fa-solid fa-check"></i></span><span>Locating profile</span></li>
+            <li data-state="pending"><span class="dot"><i class="fa-solid fa-check"></i></span><span>Fetching HD image</span></li>
+            <li data-state="pending"><span class="dot"><i class="fa-solid fa-check"></i></span><span>Preparing preview</span></li>
+          </ul>
+          <div class="progress">
+            <div class="bar"><i id="bar-fill"></i></div>
+            <span class="pct" id="pct">0%</span>
+          </div>
         </div>
-      </div>
-    </section>
+
+        <div class="result" id="result" hidden>
+          <div class="status"><i class="fa-solid fa-circle-check"></i> Profile picture found</div><br>
+          <div class="frame">
+            <img id="dp-img" alt="WhatsApp profile picture" decoding="async">
+            <span class="badge"><i class="fa-solid fa-bolt"></i> HD</span>
+          </div>
+          <p class="result-number" id="result-number"></p>
+          <div class="actions">
+            <button class="btn btn-primary" id="download-btn" type="button">
+              <span class="spinner" aria-hidden="true"></span>
+              <i class="fa-solid fa-download btn-icon"></i>
+              <span id="download-label">Download HD Picture</span>
+            </button>
+            <button class="btn btn-ghost" id="reset-btn" type="button">
+              <i class="fa-solid fa-rotate-right"></i> Fetch another number
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="footer">
@@ -94,7 +302,316 @@
     <hr>
     <p>© 2026 Benfei Tech. All rights reserved.</p>
   </footer>
+</div>
 
-  <div class="toast" id="toast" role="status" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const $ = (id) => document.getElementById(id);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ================= Animated particle network background ================= */
+  const cv = $('bg');
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, pts = [];
+  let boost = 1, boostTarget = 1;
+  const mouse = { x: -9999, y: -9999 };
+  let rafId = null;
+
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(85, Math.floor((W * H) / 16000));
+    pts = Array.from({ length: n }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 1.6 + 0.7
+    }));
+    if (reduceMotion) drawFrame(false);
+  }
+
+  function drawFrame(move) {
+    ctx.clearRect(0, 0, W, H);
+    if (move) boost += (boostTarget - boost) * 0.05;
+    const LINK = 130, LINK2 = LINK * LINK;
+
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      if (move) {
+        p.x += p.vx * boost; p.y += p.vy * boost;
+        if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
+        if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10;
+      }
+      for (let j = i + 1; j < pts.length; j++) {
+        const q = pts[j];
+        const dx = p.x - q.x, dy = p.y - q.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < LINK2) {
+          ctx.strokeStyle = 'rgba(124,155,255,' + (0.28 * (1 - d2 / LINK2)).toFixed(3) + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+        }
+      }
+      const mx = p.x - mouse.x, my = p.y - mouse.y;
+      const md2 = mx * mx + my * my;
+      if (md2 < 22500) {
+        ctx.strokeStyle = 'rgba(255,255,255,' + (0.4 * (1 - md2 / 22500)).toFixed(3) + ')';
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(190,206,255,.85)';
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
+    }
+  }
+
+  function loop() { drawFrame(true); rafId = requestAnimationFrame(loop); }
+  function startLoop() { if (!reduceMotion && rafId === null) rafId = requestAnimationFrame(loop); }
+  function stopLoop() { if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; } }
+
+  window.addEventListener('resize', resizeCanvas);
+  window.addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+  window.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+  document.addEventListener('visibilitychange', () => { document.hidden ? stopLoop() : startLoop(); });
+  resizeCanvas();
+  startLoop();
+
+  /* ================= App ================= */
+  const wrap = $('card-wrap');
+  const form = $('lookup-form');
+  const input = $('phone');
+  const fetchBtn = $('fetch-btn');
+  const fetchLabel = $('fetch-label');
+  const errorBox = $('error');
+  const errorText = $('error-text');
+  const loading = $('loading');
+  const result = $('result');
+  const img = $('dp-img');
+  const numberEl = $('result-number');
+  const downloadBtn = $('download-btn');
+  const downloadLabel = $('download-label');
+  const resetBtn = $('reset-btn');
+  const toast = $('toast');
+
+  const NUMBER_RE = /^[1-9]\d{7,14}$/;
+  const API_TIMEOUT = 15000;
+  const IMAGE_TIMEOUT = 20000;
+  const STEP_MS = 380;
+
+  let busy = false, downloading = false, current = null, toastTimer = null;
+
+  class AppError extends Error {}
+
+  /* ---------- Staged processing animation ---------- */
+  const LABELS = ['Connecting securely', 'Locating profile', 'Fetching HD image', 'Preparing preview'];
+  const stepEls = Array.from(document.querySelectorAll('#steps li'));
+  const bar = $('bar-fill'), pct = $('pct'), hex = $('hex'), stageText = $('stage-text');
+  let shown = 0, target = 0, ticker = null, hexTimer = null, doneResolvers = [];
+
+  function randHex() {
+    let out = '';
+    for (let i = 0; i < 10; i++) out += (Math.random() * 256 | 0).toString(16).padStart(2, '0').toUpperCase() + ' ';
+    return out.trim();
+  }
+
+  function paintSteps() {
+    stepEls.forEach((li, i) => { li.dataset.state = i < shown ? 'done' : (i === shown ? 'active' : 'pending'); });
+    const p = shown >= 4 ? 100 : Math.min(94, shown * 25 + 10);
+    bar.style.width = p + '%';
+    pct.textContent = p + '%';
+    stageText.textContent = shown >= 4 ? 'Ready!' : LABELS[shown] + '…';
+  }
+
+  function tick() {
+    if (shown < target) { shown++; paintSteps(); }
+    if (shown >= 4) {
+      clearInterval(ticker); ticker = null;
+      const list = doneResolvers; doneResolvers = [];
+      list.forEach((fn) => fn());
+    }
+  }
+
+  function startStages() {
+    shown = 0; target = 1; paintSteps();
+    clearInterval(ticker); clearInterval(hexTimer);
+    ticker = setInterval(tick, STEP_MS);
+    hexTimer = setInterval(() => { hex.textContent = randHex(); }, 90);
+    hex.textContent = randHex();
+    boostTarget = 4.5;
+  }
+
+  function setTarget(n) { if (n > target) target = n; }
+  function whenDone() { return shown >= 4 ? Promise.resolve() : new Promise((r) => doneResolvers.push(r)); }
+  function stopStages() {
+    clearInterval(ticker); ticker = null;
+    clearInterval(hexTimer); hexTimer = null;
+    doneResolvers = [];
+    boostTarget = 1;
+  }
+
+  /* ---------- UI helpers ---------- */
+  function showError(message) {
+    errorText.textContent = message;
+    errorBox.hidden = false;
+    input.setAttribute('aria-invalid', 'true');
+  }
+  function clearError() {
+    errorBox.hidden = true; errorText.textContent = '';
+    input.removeAttribute('aria-invalid');
+  }
+  function showToast(message) {
+    toast.textContent = message; toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 4000);
+  }
+  function setBusy(state) {
+    busy = state;
+    fetchBtn.disabled = state;
+    fetchBtn.classList.toggle('is-busy', state);
+    wrap.classList.toggle('busy', state);
+    fetchLabel.textContent = state ? 'Fetching Profile Picture...' : 'Fetch Profile Picture';
+    input.readOnly = state;
+  }
+  function validate(value) {
+    if (!value) return 'Please enter a WhatsApp phone number.';
+    if (!/^\d+$/.test(value)) return 'Use digits only, with no spaces or symbols.';
+    if (value.startsWith('0')) return 'Start with your country code, not 0 (for example 234…).';
+    if (!NUMBER_RE.test(value)) return 'Enter a valid number with country code (8–15 digits).';
+    return '';
+  }
+
+  /* ---------- Network ---------- */
+  async function timedFetch(url, ms) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), ms);
+    try { return await fetch(url, { signal: controller.signal, headers: { Accept: 'application/json' } }); }
+    finally { clearTimeout(timer); }
+  }
+
+  function preloadImage(src) {
+    return new Promise((resolve, reject) => {
+      const probe = new Image();
+      const timer = setTimeout(() => { probe.src = ''; reject(new AppError('The image took too long to load. Please try again.')); }, IMAGE_TIMEOUT);
+      probe.onload = () => { clearTimeout(timer); resolve(); };
+      probe.onerror = () => { clearTimeout(timer); reject(new AppError('The profile picture could not be loaded. Please try again.')); };
+      probe.src = src;
+    });
+  }
+
+  async function lookup(number) {
+    let res;
+    try {
+      res = await timedFetch('/api/profile-picture?number=' + encodeURIComponent(number), API_TIMEOUT);
+    } catch (err) {
+      if (err && err.name === 'AbortError') throw new AppError('The request timed out. Please try again.');
+      throw new AppError('Network error. Check your connection and try again.');
+    }
+    let data = null;
+    try { data = await res.json(); } catch (_) { /* handled below */ }
+    if (!data || typeof data !== 'object') throw new AppError('Unexpected response. Please try again.');
+    if (!res.ok || data.success !== true) {
+      throw new AppError(typeof data.message === 'string' && data.message ? data.message : 'Profile picture unavailable for this number.');
+    }
+    if (typeof data.image !== 'string' || !data.image.startsWith('/api/image?') ||
+        typeof data.download !== 'string' || !data.download.startsWith('/api/image?')) {
+      throw new AppError('Unexpected response. Please try again.');
+    }
+    return data;
+  }
+
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  /* ---------- Events ---------- */
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (busy) return;
+
+    const number = input.value.replace(/\D/g, '');
+    input.value = number;
+    const problem = validate(number);
+    if (problem) { showError(problem); input.focus(); return; }
+
+    clearError();
+    result.hidden = true;
+    current = null;
+    loading.hidden = false;
+    setBusy(true);
+    startStages();
+
+    try {
+      const data = await lookup(number);
+      setTarget(2);                      // profile located, now pulling the image
+      await preloadImage(data.image);
+      setTarget(4);                      // preparing preview, then complete
+      await whenDone();
+      await sleep(260);                  // let the 100% state register
+
+      img.src = data.image;
+      numberEl.textContent = '+' + number;
+      current = { number, download: data.download };
+      stopStages();
+      loading.hidden = true;
+      result.hidden = false;
+      result.classList.remove('reveal');
+      void result.offsetWidth;           // restart the reveal animation
+      result.classList.add('reveal');
+      result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (err) {
+      stopStages();
+      loading.hidden = true;
+      showError(err instanceof AppError ? err.message : 'Something went wrong. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  });
+
+  input.addEventListener('input', () => {
+    const cleaned = input.value.replace(/\D/g, '').slice(0, 15);
+    if (cleaned !== input.value) input.value = cleaned;
+    if (!errorBox.hidden) clearError();
+  });
+
+  downloadBtn.addEventListener('click', async () => {
+    if (downloading || !current) return;
+    downloading = true;
+    downloadBtn.disabled = true;
+    downloadBtn.classList.add('is-busy');
+    downloadLabel.textContent = 'Downloading...';
+    try {
+      const res = await timedFetch(current.download, IMAGE_TIMEOUT);
+      if (!res.ok) throw new Error('bad status');
+      const blob = await res.blob();
+      if (!blob.type.startsWith('image/') || blob.size === 0) throw new Error('bad image');
+      const ext = blob.type === 'image/png' ? 'png' : blob.type === 'image/webp' ? 'webp' : 'jpg';
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'whatsapp-dp-' + current.number + '.' + ext;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    } catch (_) {
+      showToast('Download failed. Please try again.');
+    } finally {
+      downloading = false;
+      downloadBtn.disabled = false;
+      downloadBtn.classList.remove('is-busy');
+      downloadLabel.textContent = 'Download HD Picture';
+    }
+  });
+
+  resetBtn.addEventListener('click', () => {
+    result.hidden = true;
+    result.classList.remove('reveal');
+    img.removeAttribute('src');
+    current = null;
+    input.value = '';
+    clearError();
+    input.focus();
+  });
+})();
+</script>
 </body>
 </html>
