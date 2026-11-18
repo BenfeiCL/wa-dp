@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WhatsApp DP Downloader – Download WhatsApp Profile Pictures in HD</title>
+  <meta name="description" content="Find and download WhatsApp profile pictures in HD quality using just a phone number. Fast, simple and free.">
+  <meta name="theme-color" content="#3155D9">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="WhatsApp DP Downloader">
+  <meta property="og:description" content="Download WhatsApp profile pictures in HD using just a phone number.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233155D9'/%3E%3Ccircle cx='32' cy='25' r='9' fill='%23fff'/%3E%3Cpath d='M14 52c2-11 10-16 18-16s16 5 18 16z' fill='%23fff'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="header">
+    <a class="brand" href="/" aria-label="WhatsApp DP Downloader home">
+      <span class="brand-mark"><i class="fa-solid fa-image-portrait"></i></span>
+      <span class="brand-name">WhatsApp DP Downloader</span>
+    </a>
+    <a class="channel-btn" href="https://whatsapp.com/channel/0029VbCwtVY65yDBVR9uhJ02" target="_blank" rel="noopener noreferrer">
+      <i class="fa-brands fa-whatsapp"></i>
+      <span>WhatsApp Channel</span>
+    </a>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <h1>Download WhatsApp <span>Profile Pictures</span></h1>
+      <p>Find and download WhatsApp profile pictures in HD quality using just a phone number.</p>
+    </section>
+
+    <section class="card" aria-live="polite">
+      <form id="lookup-form" novalidate>
+        <label class="label" for="phone">
+          <i class="fa-solid fa-phone"></i> WhatsApp Phone Number
+        </label>
+        <div class="field">
+          <i class="fa-solid fa-magnifying-glass field-icon"></i>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="off"
+                 maxlength="15" placeholder="2347083279647" aria-describedby="hint error" spellcheck="false">
+        </div>
+        <p class="hint" id="hint">Include your country code without the + sign.</p>
+
+        <div class="error" id="error" role="alert" hidden>
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span id="error-text"></span>
+        </div>
+
+        <button class="btn btn-primary" id="fetch-btn" type="submit">
+          <span class="spinner" aria-hidden="true"></span>
+          <i class="fa-solid fa-cloud-arrow-down btn-icon"></i>
+          <span id="fetch-label">Fetch Profile Picture</span>
+        </button>
+      </form>
+
+      <div class="loading" id="loading" hidden>
+        <div class="skeleton-avatar"></div>
+        <p>Looking up profile picture…</p>
+      </div>
+
+      <div class="result" id="result" hidden>
+        <div class="status"><i class="fa-solid fa-circle-check"></i> Profile picture found</div>
+        <div class="frame">
+          <img id="dp-img" alt="WhatsApp profile picture" decoding="async">
+          <span class="badge"><i class="fa-solid fa-bolt"></i> HD</span>
+        </div>
+        <p class="result-number" id="result-number"></p>
+        <div class="actions">
+          <button class="btn btn-primary" id="download-btn" type="button">
+            <span class="spinner" aria-hidden="true"></span>
+            <i class="fa-solid fa-download btn-icon"></i>
+            <span id="download-label">Download HD Picture</span>
+          </button>
+          <button class="btn btn-ghost" id="reset-btn" type="button">
+            <i class="fa-solid fa-rotate-right"></i> Fetch another number
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="powered"><i class="fa-solid fa-bolt"></i> POWERED BY <strong>BENFEI TECH</strong></div>
+    <hr>
+    <p>© 2026 Benfei Tech. All rights reserved.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
