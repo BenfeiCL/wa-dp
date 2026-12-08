@@ -201,6 +201,197 @@ body{
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+  /* ---------- Expanded WhatsApp profile result ---------- */
+.profile-top {
+  display: grid;
+  grid-template-columns: 142px minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+  text-align: left;
+}
+.frame.profile-photo {
+  width: 142px;
+  height: 142px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 5px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #F7F8FF;
+  box-shadow: 0 12px 30px -14px rgba(23,33,58,.35);
+}
+.frame.profile-photo img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border-radius: 17px;
+  object-fit: cover;
+}
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  color: #3155D9;
+  font-size: 48px;
+  background: radial-gradient(circle at 32% 25%, #FFFFFF, #DCE5FF);
+}
+.profile-photo .badge { top: 12px; right: 12px; }
+.profile-identity { min-width: 0; }
+.profile-kicker {
+  margin-top: 13px;
+  color: #7B87A3;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .15em;
+}
+.profile-identity h2 {
+  margin-top: 4px;
+  color: #17213A;
+  font-size: clamp(1.25rem, 4vw, 1.65rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.profile-identity .result-number { margin-top: 6px; }
+.profile-about {
+  margin-top: 9px;
+  color: #59657E;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.status.is-unavailable {
+  color: #80621D;
+  background: #FFF6DE;
+}
+.profile-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+  text-align: left;
+}
+.detail-item {
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid #E8ECF5;
+  border-radius: 13px;
+  background: #F8FAFF;
+}
+.detail-item span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #7B87A3;
+  font-size: 11px;
+}
+.detail-item span i { color: #3155D9; }
+.detail-item strong {
+  display: block;
+  margin-top: 5px;
+  color: #17213A;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.detail-wide { grid-column: 1 / -1; }
+.preview-details {
+  margin-top: 14px;
+  padding: 15px;
+  border: 1px solid #E3E9FA;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #F8FAFF, #F0F4FF);
+  text-align: left;
+}
+.preview-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+  color: #3155D9;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.preview-details > strong {
+  color: #17213A;
+  font-size: 14px;
+}
+.preview-details > p:not(.preview-heading) {
+  margin-top: 5px;
+  color: #66728C;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.preview-details > span {
+  display: inline-block;
+  margin-top: 9px;
+  color: #7B87A3;
+  font-size: 11px;
+}
+.profile-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 13px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  color: #795B19;
+  background: #FFF7E5;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: left;
+}
+.profile-note i { margin-top: 2px; }
+.profile-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.profile-links a {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid #E0E6F5;
+  border-radius: 12px;
+  color: #3155D9;
+  background: #F7F9FF;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: background .2s, transform .2s;
+}
+.profile-links a:hover { background: #EEF2FF; transform: translateY(-1px); }
+.profile-links a[href="#"] { display: none; }
+.profile-attribution {
+  margin-top: 15px;
+  color: #9AA3B7;
+  font-size: 10.5px;
+  text-align: center;
+}
+.actions { display: grid; gap: 10px; margin-top: 15px; }
+.actions .btn { margin-top: 0; }
+
+@media (max-width: 480px) {
+  .profile-top { grid-template-columns: 1fr; justify-items: center; gap: 15px; text-align: center; }
+  .frame.profile-photo { width: 132px; height: 132px; }
+  .profile-identity { width: 100%; }
+  .profile-kicker { margin-top: 12px; }
+  .profile-details { gap: 8px; }
+  .detail-item { padding: 11px; }
+  .profile-links { grid-template-columns: 1fr; }
+}
+  
 </style>
 </head>
 <body>
@@ -275,11 +466,86 @@ body{
         </div>
 
         <div class="result" id="result" hidden>
-          <div class="status"><i class="fa-solid fa-circle-check"></i> Profile picture found</div><br>
-          <div class="frame">
-            <img id="dp-img" alt="WhatsApp profile picture" decoding="async">
-            <span class="badge"><i class="fa-solid fa-bolt"></i> HD</span>
-          </div>
+  <div class="profile-top">
+    <div class="frame profile-photo">
+      <img id="dp-img" alt="WhatsApp profile picture" decoding="async" hidden>
+      <div class="avatar-placeholder" id="dp-placeholder" aria-hidden="true">
+        <i class="fa-solid fa-user"></i>
+      </div>
+      <span class="badge"><i class="fa-solid fa-bolt"></i> HD</span>
+    </div>
+
+    <div class="profile-identity">
+      <div class="status" id="profile-state">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="profile-state-text">Public profile found</span>
+      </div>
+      <p class="profile-kicker">WHATSAPP ACCOUNT</p>
+      <h2 id="profile-name">WhatsApp User</h2>
+      <p class="result-number" id="result-number"></p>
+      <p class="profile-about" id="profile-about"></p>
+    </div>
+  </div>
+
+  <div class="profile-details">
+    <div class="detail-item">
+      <span><i class="fa-solid fa-phone"></i> Phone number</span>
+      <strong id="profile-phone"></strong>
+    </div>
+    <div class="detail-item">
+      <span><i class="fa-solid fa-eye"></i> Public visibility</span>
+      <strong id="profile-availability"></strong>
+    </div>
+    <div class="detail-item">
+      <span><i class="fa-solid fa-link"></i> WhatsApp preview</span>
+      <strong id="profile-preview"></strong>
+    </div>
+    <div class="detail-item">
+      <span><i class="fa-solid fa-cloud"></i> Lookup provider</span>
+      <strong id="profile-source"></strong>
+    </div>
+    <div class="detail-item detail-wide">
+      <span><i class="fa-regular fa-clock"></i> Checked</span>
+      <strong id="profile-checked"></strong>
+    </div>
+  </div>
+
+  <div class="preview-details" id="preview-details" hidden>
+    <p class="preview-heading"><i class="fa-brands fa-whatsapp"></i> WhatsApp link preview</p>
+    <strong id="profile-preview-title"></strong>
+    <p id="profile-preview-description"></p>
+    <span id="profile-site-name"></span>
+  </div>
+
+  <div class="profile-note" id="profile-note-wrap" hidden>
+    <i class="fa-solid fa-circle-info"></i>
+    <span id="profile-note"></span>
+  </div>
+
+  <div class="profile-links">
+    <a id="profile-link" href="#" target="_blank" rel="noopener noreferrer">
+      <i class="fa-solid fa-up-right-from-square"></i> Open WhatsApp Profile
+    </a>
+    <a id="send-link" href="#" target="_blank" rel="noopener noreferrer">
+      <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+    </a>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" id="download-btn" type="button" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <i class="fa-solid fa-download btn-icon"></i>
+      <span id="download-label">Download HD Picture</span>
+    </button>
+    <button class="btn btn-ghost" id="reset-btn" type="button">
+      <i class="fa-solid fa-rotate-right"></i> Fetch another number
+    </button>
+  </div>
+
+  <p class="profile-attribution" id="profile-attribution"></p>
+</div>
+
+        
           <p class="result-number" id="result-number"></p>
           <div class="actions">
             <button class="btn btn-primary" id="download-btn" type="button">
